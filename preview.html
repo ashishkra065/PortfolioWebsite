@@ -1,0 +1,490 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ashish Kumar — DevOps &amp; Cloud Security</title><link rel="icon" href="app/icon.svg"><style>
+@media (prefers-reduced-motion:no-preference){
+ @keyframes enter{from{opacity:.72;transform:translateY(12px)}}
+ .hero-copy>*{animation:enter .4s ease-out backwards}
+ .hero-copy>:nth-child(2){animation-delay:.05s}
+ .hero-copy>:nth-child(3){animation-delay:.1s}
+ .hero-copy>:nth-child(4){animation-delay:.15s}
+ .hero-copy>:nth-child(5){animation-delay:.2s}
+ .project img{transition:transform .35s}
+ .project:hover img{transform:scale(1.045)}
+}
+*,:before,:after{box-sizing:border-box;border:0 solid;margin:0;padding:0}
+button,input,select,textarea{font:inherit;color:inherit;background-color:transparent}
+button{border-radius:0}a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}img,svg{display:block;vertical-align:middle}img{max-width:100%;height:auto}
+.flex{display:flex}.inline-flex{display:inline-flex}.items-center{align-items:center}.justify-between{justify-content:space-between}.flex-wrap{flex-wrap:wrap}.flex-col{flex-direction:column}.grow{flex-grow:1}.grid{display:grid}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-10{gap:2.5rem}
+@media(min-width:640px){[class~="sm:grid-cols-2"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:768px){[class~="md:grid-cols-2"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+:root {
+  --font-sans: "Inter Variable", Inter, Arial, Lato, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "DejaVu Sans Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0b;
+  --card: #141417;
+  --border: #242429;
+  --edge: #38383f;
+  --text: #f4f4f6;
+  --muted: #a1a1aa;
+  --subtle: #c2c2ca;
+  --blue: #3b82f6;
+  --link: #70a7ff;
+  --chip: #1b1b20;
+  --dots: #364257;
+  --bar: 76px;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8f9fc;
+  --card: #fff;
+  --border: #dcdee6;
+  --edge: #c6cad5;
+  --text: #14161d;
+  --muted: #555c6b;
+  --subtle: #394050;
+  --link: #1559c6;
+  --chip: #f2f5fa;
+  --dots: #aabbd7;
+}
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 1px); scrollbar-gutter: stable; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+#top { overflow: clip; }
+body:has(dialog[open]) { overflow: hidden; }
+button, select { cursor: pointer; }
+button, a { touch-action: manipulation; }
+a, button, .project, .icon {
+  transition: color .18s, background-color .18s, border-color .18s, box-shadow .18s, transform .18s;
+}
+::selection { background: #2664cb; color: white; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
+.skip { position: fixed; top: -100px; left: 16px; z-index: 30; padding: 12px; background: var(--card); }
+.skip:focus { top: 10px; }
+.wrap { width: min(88%, 1160px); margin-inline: auto; }
+.icon { flex: none; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.navbar { height: var(--bar); gap: 20px; }
+.brand { margin-right: auto; gap: 11px; font-weight: 680; letter-spacing: -.045em; font-size: 18px; }
+.brand svg { color: var(--blue); width: 34px; }
+nav { font-size: 14px; font-weight: 500; color: var(--subtle); gap: clamp(20px, 2.65vw, 40px); }
+#navigation { display: flex; margin-right: 7px; }
+nav a:hover, footer a:hover, .copy:hover { color: var(--link); }
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  color: var(--subtle);
+}
+.icon-btn:hover { color: var(--text); background: var(--chip); }
+.hamburger, .hamburger[aria-expanded="false"] .icon-close,
+.hamburger[aria-expanded="true"] .icon-menu, .icon-moon, [data-theme="light"] .icon-sun { display: none; }
+[data-theme="light"] .icon-moon { display: block; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  border-radius: 9px;
+  border: 1px solid var(--edge);
+  padding: 0 21px;
+  min-height: 48px;
+  white-space: nowrap;
+}
+.button:hover { transform: translateY(-2px); border-color: var(--muted); background: var(--chip); }
+.resume { min-height: 39px; padding: 0 16px; gap: 9px; font-weight: 550; }
+.secondary { background: color-mix(in srgb, var(--card) 70%, transparent); }
+.primary {
+  background: #2563d9;
+  color: #fff;
+  border-color: var(--blue);
+  box-shadow: inset 0 1px 0 #ffffff1f, 0 3px 20px #1f6cff20;
+}
+.primary:hover { background: #235ecf; box-shadow: 0 4px 28px #3b82f647; border-color: #669fff; }
+.primary:hover .icon-down { transform: translateY(2px); }
+
+/* The static, pre-rendered knot keeps the initial view independent of WebGL. */
+.hero {
+  position: relative;
+  grid-template-columns: 56% 44%;
+  min-height: clamp(520px, 42vw, 610px);
+  padding-block: 70px;
+  isolation: isolate;
+  background-color: var(--bg);
+}
+.hero-copy { position: relative; z-index: 1; }
+.status {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--subtle);
+  font-weight: 500;
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+  padding: 7px 13px;
+  gap: 10px;
+  border: 1px solid var(--edge);
+  border-radius: 30px;
+}
+.status span { width: 7px; height: 7px; background: #36da96; border-radius: 50%; box-shadow: 0 0 0 4px #2ad99512, 0 0 12px #2ad99555; }
+h1 { margin: 23px 0 19px; font-size: clamp(54px, 6.35vw, 86px); line-height: 1.07; font-weight: 690; letter-spacing: -.071em; }
+h1 span, h2 span { color: var(--blue); }
+.proposition { font-size: clamp(23px, 2.08vw, 30px); letter-spacing: -.035em; line-height: 1.35; max-width: 18em; color: var(--subtle); font-weight: 450; text-wrap: balance; }
+.location { margin-top: 20px; gap: 15px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.location span + span { border-left: 1px solid var(--edge); padding-left: 15px; }
+.actions { margin-top: 34px; gap: 13px; }
+.socials { gap: 2px; }
+.actions .socials { padding-left: 14px; margin-left: 5px; height: 25px; border-left: 1px solid var(--edge); }
+.socials a { color: var(--muted); }
+.socials a:hover { color: var(--link); }
+.sculpture {
+  grid-area: 1 / 2;
+  position: relative;
+  width: 100%;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.sculpture::before, .sculpture::after {
+  content: "";
+  position: absolute;
+  inset: -17% -28% -17% -24%;
+}
+.sculpture::before { background: radial-gradient(ellipse, #1761e522, transparent 70%); }
+.sculpture::after {
+  background: radial-gradient(circle, var(--dots) .85px, transparent 1px) center / 21px 21px;
+  mask-image: radial-gradient(ellipse, #0009 35%, transparent 72%);
+  z-index: -1;
+}
+.sculpture img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(103%, 530px); height: auto; max-width: none; mix-blend-mode: screen; transform: rotate(-8deg); }
+[data-theme="light"] .sculpture img { mix-blend-mode: multiply; filter: invert(1) hue-rotate(180deg) saturate(1.5); }
+.coordinates { position: absolute; inset: 6% 1%; }
+.coordinates i { position: absolute; width: 11px; height: 11px; }
+.coordinates i::before, .coordinates i::after { content: ""; position: absolute; background: var(--muted); opacity: .62; }
+.coordinates i::before { width: 100%; height: 1px; top: 5px; }
+.coordinates i::after { width: 1px; height: 100%; left: 5px; }
+.coordinates i:nth-child(even) { right: 0; }
+.coordinates i:nth-child(n+3) { bottom: 0; }
+
+.section { border-top: 1px solid var(--border); padding: 72px 0 86px; }
+#work { padding-top: 48px; }
+h2 { font-size: clamp(28px, 2.65vw, 38px); font-weight: 640; line-height: 1.2; letter-spacing: -.05em; margin-bottom: 33px; gap: 16px; }
+h2 span { font: 600 .7em/1 var(--font-mono); letter-spacing: -.14em; }
+h3 { font-size: clamp(21px, 1.8vw, 25px); font-weight: 620; line-height: 1.3; letter-spacing: -.036em; }
+h4 { font-size: 16px; font-weight: 600; letter-spacing: -.015em; }
+.project {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.project:hover, .project:focus-within { border-color: var(--edge); }
+.cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2.5;
+  background:
+    radial-gradient(ellipse at center, rgb(var(--tint) / .19), transparent 75%),
+    linear-gradient(115deg, rgb(var(--tint) / .095), transparent), #0b0e16;
+  border-bottom: 1px solid var(--border);
+}
+.cover-platform { --tint: 48 135 255; }
+.cover-transmission { --tint: 148 86 255; }
+.cover-firmware { --tint: 36 212 187; }
+.cover-papers { --tint: 248 146 63; }
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(var(--tint) / .095) 1px, transparent 1px),
+              linear-gradient(90deg, rgb(var(--tint) / .095) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center;
+  mask-image: linear-gradient(#0007, black, #0007);
+}
+.cover img { position: relative; width: 100%; height: 100%; }
+.badge, .eyebrow, .tags, .period span { font-family: var(--font-mono); }
+.badge {
+  position: absolute;
+  left: 17px;
+  top: 17px;
+  font-size: 11px;
+  color: #ebefff;
+  background: #080b13b3;
+  border-radius: 6px;
+  border: 1px solid rgb(var(--tint) / .38);
+  padding: 5px 9px;
+}
+.project-body { padding: clamp(21px, 2.15vw, 31px); align-items: start; }
+.eyebrow { font-size: 11px; letter-spacing: .085em; text-transform: uppercase; color: var(--link); }
+.project h3 { margin: 9px 0; }
+.project p, .intro, .timeline, .contact p, .certifications { color: var(--muted); }
+.project p, .timeline, .certifications { font-size: 15px; }
+.tags { margin-top: 19px; gap: 7px; font-size: 12px; line-height: 1.5; color: var(--subtle); }
+.tags li { padding: 4px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--chip); }
+.project-body .tags { margin-bottom: 23px; }
+.study-link { font-size: 14px; color: var(--link); font-weight: 550; margin-top: auto; min-height: 32px; }
+.study-link:hover .icon { transform: translateX(4px); }
+dialog {
+  position: fixed;
+  margin: auto;
+  background: var(--card);
+  color: var(--text);
+  border-radius: 18px;
+  width: min(640px, 92vw);
+  max-height: 85dvh;
+  overscroll-behavior: contain;
+  border: 1px solid var(--edge);
+}
+dialog::backdrop { background: #000a; backdrop-filter: blur(7px); }
+.dialog-body { padding: clamp(22px, 4vw, 38px); }
+.dialog-body h3 { font-size: clamp(24px, 3vw, 31px); }
+.study-section { margin-top: 22px; }
+.study-section p { margin-top: 4px; color: var(--subtle); }
+.study-section:last-child h4 { color: var(--link); }
+
+.timeline { margin: 48px 0 0 6px; }
+.timeline > li { grid-template-columns: 30% 1fr; padding: 0 0 48px 34px; position: relative; }
+.timeline > li:not(:last-child)::before {
+  content: ""; position: absolute; inset: 10px auto -10px 0; width: 1px; background: var(--border);
+}
+.timeline > li::after {
+  content: ""; position: absolute; top: 9px; left: -5px; border-radius: 50%; width: 11px; height: 11px;
+  border: 2px solid var(--blue); background: var(--bg);
+}
+.timeline > li:first-child::after { background: var(--blue); box-shadow: 0 0 0 5px #3b82f620; }
+.timeline > li:last-child { padding-bottom: 0; }
+.period { padding-top: 3px; font-size: 14px; }
+.period span { color: var(--subtle); font-size: 13px; }
+.period p { margin-top: 3px; }
+.timeline h3 { color: var(--text); font-size: 22px; }
+.role { color: var(--link); margin: 4px 0 14px; }
+.timeline ul { padding-left: 18px; list-style: disc; max-width: 74ch; }
+.timeline ul li { margin-top: 7px; padding-left: 3px; }
+.intro { max-width: 78ch; line-height: 1.8; font-size: 17px; }
+#about h3 { margin: 42px 0 24px; }
+.skills { gap: 26px 48px; }
+.skills > div { padding-top: 19px; border-top: 1px solid var(--border); }
+.skills .tags { margin-top: 12px; }
+.certifications .icon { color: var(--link); margin-top: 3px; }
+.contact h2 { margin-bottom: 20px; }
+.copy { font-size: clamp(17px, 1.6vw, 22px); letter-spacing: -.02em; margin: 18px 0; }
+.copy .icon { color: var(--link); }
+.contact .socials { margin-left: -9px; }
+.toast:not(:empty) {
+  position: fixed; bottom: 25px; left: 50%; translate: -50%; z-index: 12; padding: 12px 18px;
+  border-radius: 10px; background: var(--card); border: 1px solid var(--edge); box-shadow: 0 8px 32px #0003;
+  width: max-content; max-width: 90vw; font-size: 14px;
+}
+label { font-size: 14px; font-weight: 550; min-width: 0; }
+input, textarea, select {
+  display: block; width: 100%; margin-top: 7px; border: 1px solid var(--edge); padding: 11px 13px;
+  background: var(--card); border-radius: 8px; font-size: 16px; font-weight: 400;
+}
+textarea { resize: vertical; min-height: 110px; }
+.form-feedback { font-size: 14px; }
+.form-feedback:empty { display: none; }
+footer { border-top: 1px solid var(--border); padding: 30px 0; font-size: 14px; gap: 24px; color: var(--subtle); }
+small { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 1023px) {
+  .wrap { width: 91%; }
+  .navbar { gap: 12px; }
+  .hero { min-height: 470px; }
+  .actions { gap: 10px; }
+  .actions .socials { margin: 0; padding-left: 6px; }
+  .button { padding-inline: 15px; }
+  .location { font-size: 13px; gap: 10px; }
+  .location span + span { padding-left: 10px; }
+  .cover { aspect-ratio: 2; }
+  .cover img { object-fit: cover; }
+  .timeline > li { grid-template-columns: 33% 1fr; }
+}
+@media (max-width: 820px) {
+  .brand { font-size: 16px; gap: 6px; }
+  .navbar { gap: 7px; }
+  .actions .socials { padding: 0; border: none; }
+  .actions .icon-btn { width: 33px; }
+  .proposition { max-width: 17em; }
+}
+@media (max-width: 767px) {
+  :root { --bar: 65px; }
+  .wrap { width: min(89%, 570px); }
+  .hamburger { display: inline-grid; margin-right: -8px; }
+  #navigation {
+    position: absolute; inset: 100% 0 auto; padding: 14px 5.5% 20px; background: var(--bg); margin: 0;
+    display: none; flex-direction: column; gap: 0; border-block: 1px solid var(--border); box-shadow: 0 12px 17px #0002;
+  }
+  #navigation.open { display: flex; }
+  #navigation a { padding-block: 12px; }
+  .hero { grid-template-columns: 1fr; padding: 52px 0 24px; }
+  .sculpture { grid-area: auto; height: clamp(245px, 71vw, 335px); margin-top: 21px; }
+  .sculpture img { width: auto; height: 105%; }
+  .coordinates { inset: 10% 3%; }
+  .sculpture::before, .sculpture::after { inset: -7% -20%; }
+  h1 { font-size: clamp(41px, 11.6vw, 66px); margin: 18px 0 14px; }
+  .proposition { font-size: clamp(20px, 5.2vw, 25px); max-width: 18em; }
+  .location { margin-top: 16px; }
+  .actions { margin-top: 25px; }
+  .actions .socials { gap: 0; }
+  .button { font-size: 13px; min-height: 45px; gap: 7px; }
+  .resume { min-height: 35px; padding-inline: 11px; }
+  .section { padding: 49px 0; }
+  #work { padding-top: 34px; }
+  h2 { margin-bottom: 25px; gap: 10px; }
+  .cover { aspect-ratio: 2.35; }
+  .badge { top: 12px; left: 12px; font-size: 10px; }
+  .timeline { margin-top: 32px; }
+  .timeline > li { grid-template-columns: 1fr; gap: 8px; padding: 0 0 35px 23px; }
+  .period { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 0; align-items: center; }
+  .period span, .period p { font-size: 12px; margin: 0; }
+  .timeline > li::after { top: 5px; }
+  .timeline > li:not(:last-child)::before { inset-block: 6px -6px; }
+  .timeline h3 { font-size: 20px; }
+  .intro { font-size: 16px; }
+  footer nav { order: 3; width: 100%; justify-content: space-between; gap: 10px; }
+}
+@media (max-width: 460px) {
+  .navbar { gap: 4px; }
+  .brand svg { width: 29px; }
+  .brand { font-size: 15px; }
+  .location { font-size: 12px; gap: 8px; }
+  .location span + span { padding-left: 8px; }
+  .actions { gap: 8px; }
+  .actions .button { padding-inline: 11px; }
+  .actions .socials { gap: 2px; }
+  .actions .icon-btn { width: 30px; }
+  .actions .icon { width: 17px; }
+  .cover { aspect-ratio: 2; }
+  .badge { top: 9px; left: 9px; padding: 4px 7px; }
+}
+@media (max-width: 398px) {
+  .actions .socials { flex-basis: 100%; margin-left: -6px; height: 34px; }
+  .actions .icon-btn { width: 37px; }
+  .actions .icon-btn .icon { width: 21px; }
+  .location { font-size: 11px; }
+  .location .icon { width: 14px; }
+  .navbar .brand { font-size: 14px; }
+  .navbar .resume { padding-inline: 9px; }
+}
+@media (max-width: 355px) {
+  .location span + span { border: 0; padding: 0; }
+  .actions .button { font-size: 12px; }
+  .brand svg { width: 24px; }
+  .navbar .resume .icon { display: none; }
+  .contact { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .button:hover, .button:hover .icon, .study-link:hover .icon { transform: none; }
+}
+</style></head><body><script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script><div id="top"><a class="skip" href="#main">Skip to content</a><header><div class="wrap navbar flex items-center"><a href="#top" class="brand inline-flex items-center"><svg aria-hidden="true" width="38" height="30" viewBox="0 0 42 30" fill="currentColor"><path d="M0 28 13 2h6L6 28zm10 0L23 2h6l-6 12L34 2h7L28 15l6 13h-7l-6-12-5 12z"></path></svg>Ashish Kumar</a><nav id="navigation" aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button class="icon-btn theme" type="button" aria-label="Toggle light theme" aria-pressed="false"><svg aria-hidden="true" class="icon icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"></path></svg><svg aria-hidden="true" class="icon icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg></button><a href="public/Ashish-Kumar-Resume.pdf" class="button resume" target="_blank" rel="noopener">Resume <svg aria-hidden="true" class="icon icon-external" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><button class="icon-btn hamburger" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" class="icon icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 17h18"></path></svg><svg aria-hidden="true" class="icon icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></header><main id="main" class="wrap"><section class="hero grid items-center" aria-labelledby="name"><div class="hero-copy"><div class="status inline-flex items-center"><span></span>DevOps Intern at Paytm</div><h1 id="name">Ashish Kumar<span>.</span></h1><p class="proposition">I build secure, reliable payment infrastructure on AWS.</p><div class="location flex flex-wrap items-center"><span class="inline-flex items-center gap-2"><svg aria-hidden="true" class="icon icon-pin" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path></svg>Noida, India</span><span>DevOps · Cloud · Cybersecurity</span></div><div class="actions flex flex-wrap items-center"><a class="button primary" href="#work">View Selected Work <svg aria-hidden="true" class="icon icon-down" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"></path></svg></a><a class="button secondary" href="#contact">Get in Touch</a><div class="socials flex items-center"><a class="icon-btn" aria-label="LinkedIn profile" href="https://www.linkedin.com/in/ashish-kumar0509" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon icon-linkedin" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9v11M5 4h.01M10 20V9h4v1.8C15 8 21 7.5 21 14v6h-4v-6a1.5 1.5 0 0 0-3 0v6ZM3.2 9h3.6v11H3.2zM7 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"></path></svg></a><a class="icon-btn" aria-label="Email Ashish" href="mailto:ashishkrao3@gmail.com"><svg aria-hidden="true" class="icon icon-mail" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM2.5 6l8.3 6a2 2 0 0 0 2.4 0l8.3-6"></path></svg></a></div></div></div><div class="sculpture" aria-hidden="true"><div class="coordinates"><i></i><i></i><i></i><i></i></div><img src="public/knot.webp" width="1000" height="1000" alt="" fetchPriority="high" loading="eager"></div></section><section id="work" aria-labelledby="work-title" class="section"><h2 id="work-title" class="flex items-center"><span aria-hidden="true">//</span>Selected Work</h2><div class="projects grid md:grid-cols-2 gap-6"><article class="project flex flex-col" data-reveal=""><div class="cover cover-platform"><img src="public/platform.svg" alt="" width="600" height="240"><span class="badge">Java 8 → 21</span></div><div class="project-body flex flex-col grow"><span class="eyebrow">Paytm</span><h3>Payment Infrastructure on AWS</h3><p>Automated releases and rollback for payment services on Amazon EKS.</p><ul class="tags flex flex-wrap"><li>AWS EKS</li><li>Jenkins</li><li>ArgoCD</li><li>Helm</li></ul><button type="button" class="study-link inline-flex items-center gap-2" aria-haspopup="dialog" aria-controls="platform" aria-label="View case study for Payment Infrastructure on AWS">View Case Study <svg aria-hidden="true" class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg></button></div><dialog id="platform" aria-labelledby="platform-title"><div class="dialog-body"><div class="flex items-center justify-between"><span class="eyebrow">Paytm / Case study</span><form method="dialog"><button class="icon-btn" aria-label="Close case study" autofocus><svg aria-hidden="true" class="icon icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></form></div><h3 id="platform-title">Payment Infrastructure on AWS</h3><ul class="tags flex flex-wrap"><li>AWS EKS</li><li>Jenkins</li><li>ArgoCD</li><li>Helm</li></ul><div class="study-section"><h4>Problem</h4><p>A release can interrupt merchant checkout or reconciliation. Canary deployments let the team check for regressions before expanding a rollout.</p></div><div class="study-section"><h4>Approach &amp; architecture</h4><p>I built Jenkins pipelines to lint, test, scan and publish images to ECR. ArgoCD applied the reviewed configuration to EKS. I linked deployment IDs and image digests to logs and dashboards.</p></div><div class="study-section"><h4>Key challenges</h4><p>The Java migration had to account for deprecated APIs and peak traffic. I refreshed container images, added CI checks and load-tested each wave before promoting it.</p></div><div class="study-section"><h4>Results &amp; metrics</h4><p>I led the migration from Java 8 to Java 21 in phases. Canary deployments rolled back automatically when latency or error rates crossed their budgets. On-call engineers could trace an incident to a specific build and revision.</p></div></div></dialog></article><article class="project flex flex-col" data-reveal=""><div class="cover cover-transmission"><img src="public/transmission.svg" alt="" width="600" height="240"><span class="badge">&lt;300 ms in lab</span></div><div class="project-body flex flex-col grow"><span class="eyebrow">Major project</span><h3>Secure Image Transmission</h3><p>A real-time image transfer prototype using hybrid AES–ECC encryption.</p><ul class="tags flex flex-wrap"><li>Python</li><li>AES-256</li><li>ECC</li><li>OpenCV</li></ul><button type="button" class="study-link inline-flex items-center gap-2" aria-haspopup="dialog" aria-controls="transmission" aria-label="View case study for Secure Image Transmission">View Case Study <svg aria-hidden="true" class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg></button></div><dialog id="transmission" aria-labelledby="transmission-title"><div class="dialog-body"><div class="flex items-center justify-between"><span class="eyebrow">Major project / Case study</span><form method="dialog"><button class="icon-btn" aria-label="Close case study" autofocus><svg aria-hidden="true" class="icon icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></form></div><h3 id="transmission-title">Secure Image Transmission</h3><ul class="tags flex flex-wrap"><li>Python</li><li>AES-256</li><li>ECC</li><li>OpenCV</li></ul><div class="study-section"><h4>Problem</h4><p>The goal was to send images in real time while keeping them private and letting the receiver verify their integrity.</p></div><div class="study-section"><h4>Approach &amp; architecture</h4><p>I built a modular Python client and server with UDP and WebSockets. The prototype combined elliptic-curve key exchange, AES-256 encryption and integrity checks with OpenCV and PIL previews.</p></div><div class="study-section"><h4>Key challenges</h4><p>Key exchange, encryption and verification all had to fit within the time available for each image. I evaluated latency and integrity together under controlled conditions.</p></div><div class="study-section"><h4>Results &amp; metrics</h4><p>Lab tests on 100+ images recorded zero integrity failures and less than 300 ms of latency per image.</p></div></div></dialog></article><article class="project flex flex-col" data-reveal=""><div class="cover cover-firmware"><img src="public/firmware.svg" alt="" width="600" height="240"><span class="badge">20+ device models</span></div><div class="project-body flex flex-col grow"><span class="eyebrow">Paytm</span><h3>IoT Soundbox Firmware Delivery</h3><p>Staged over-the-air firmware updates across Soundbox hardware models.</p><ul class="tags flex flex-wrap"><li>AWS IoT Core</li><li>Jenkins</li><li>S3</li></ul><button type="button" class="study-link inline-flex items-center gap-2" aria-haspopup="dialog" aria-controls="firmware" aria-label="View case study for IoT Soundbox Firmware Delivery">View Case Study <svg aria-hidden="true" class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg></button></div><dialog id="firmware" aria-labelledby="firmware-title"><div class="dialog-body"><div class="flex items-center justify-between"><span class="eyebrow">Paytm / Case study</span><form method="dialog"><button class="icon-btn" aria-label="Close case study" autofocus><svg aria-hidden="true" class="icon icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></form></div><h3 id="firmware-title">IoT Soundbox Firmware Delivery</h3><ul class="tags flex flex-wrap"><li>AWS IoT Core</li><li>Jenkins</li><li>S3</li></ul><div class="study-section"><h4>Problem</h4><p>Different Soundbox models need their own firmware packages. A rollout must reach the intended devices and expand only when telemetry supports it.</p></div><div class="study-section"><h4>Approach &amp; architecture</h4><p>I operated linked Jenkins stages that built, signed and compressed each model’s delta update. Job documents included SHA-256 hashes and presigned S3 URLs for AWS IoT Core.</p></div><div class="study-section"><h4>Key challenges</h4><p>Each release required the right device groups, rollout rates, reboot settings and priorities. I targeted cohorts and checked telemetry before widening a rollout.</p></div><div class="study-section"><h4>Results &amp; metrics</h4><p>The workflow supported delta firmware updates across 20+ hardware models, including Oakter, LIT, Walnut, PAX and Momagic.</p></div></div></dialog></article><article class="project flex flex-col" data-reveal=""><div class="cover cover-papers"><img src="public/papers.svg" alt="" width="600" height="240"><span class="badge">PDF + text input</span></div><div class="project-body flex flex-col grow"><span class="eyebrow">Independent project</span><h3>Research Paper Summarizer</h3><p>A chat interface for summarizing research papers from PDFs or pasted text.</p><ul class="tags flex flex-wrap"><li>React</li><li>Express</li><li>MongoDB</li><li>Gemini API</li></ul><button type="button" class="study-link inline-flex items-center gap-2" aria-haspopup="dialog" aria-controls="papers" aria-label="View case study for Research Paper Summarizer">View Case Study <svg aria-hidden="true" class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg></button></div><dialog id="papers" aria-labelledby="papers-title"><div class="dialog-body"><div class="flex items-center justify-between"><span class="eyebrow">Independent project / Case study</span><form method="dialog"><button class="icon-btn" aria-label="Close case study" autofocus><svg aria-hidden="true" class="icon icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></form></div><h3 id="papers-title">Research Paper Summarizer</h3><ul class="tags flex flex-wrap"><li>React</li><li>Express</li><li>MongoDB</li><li>Gemini API</li></ul><div class="study-section"><h4>Problem</h4><p>Literature review can involve a full PDF or a passage copied from a paper. Both inputs need to work in the same chat interface.</p></div><div class="study-section"><h4>Approach &amp; architecture</h4><p>I connected a React chat interface to a Node.js and Express API with MongoDB. PDF.js extracted uploaded text and the Google Gemini API generated summaries.</p></div><div class="study-section"><h4>Key challenges</h4><p>The app needed protected routes and a reproducible setup. I used JWT authentication with bcrypt, packaged services with Docker Compose and configured GitHub Actions for CI.</p></div><div class="study-section"><h4>Results &amp; metrics</h4><p>Users could sign in, upload a PDF or paste text, and request a summary. I documented the setup for the containerized services.</p></div></div></dialog></article></div></section><section id="experience" class="section" aria-labelledby="experience-title"><h2 id="experience-title" class="flex items-center"><span aria-hidden="true">//</span>Experience &amp; Education</h2><ol class="timeline"><li class="grid" data-reveal=""><div class="period"><span>Oct 2026 – Present</span><p>Noida, India</p></div><div><h3>Paytm</h3><p class="role">DevOps Intern, Payment Infrastructure</p><ul><li>Built Jenkins pipelines and used ArgoCD to deploy payment services on AWS EKS, with canary releases and automated rollback.</li><li>Connected Prometheus, Grafana and ELK to build and deployment IDs so on-call engineers could trace merchant incidents.</li><li>Managed staged firmware updates for 20+ IoT Soundbox hardware models.</li></ul></div></li><li class="grid" data-reveal=""><div class="period"><span>Jun 2025 – Sep 2026</span><p>Ludhiana, India</p></div><div><h3>Wintech Engineers</h3><p class="role">Cybersecurity Intern</p><ul><li>Built the website’s front end and Python backend, connecting the interface to Flask APIs.</li><li>Added request validation, parameterized queries and CSRF protection. Documented 15+ vulnerabilities and helped resolve all high-risk findings before launch.</li></ul></div></li><li class="grid" data-reveal=""><div class="period"><span>Aug 2024 – May 2025</span><p>Pune, India</p></div><div><h3>Aditya Birla Group (Century Enka)</h3><p class="role">Cybersecurity Intern / Graduate Engineer Trainee</p><ul><li>Supported a 250-user manufacturing network with FortiGate policies and VLANs separating the shop floor from corporate systems.</li><li>Investigated CrowdStrike Falcon alerts and helped harden servers, wireless access points and switches.</li><li>Led cybersecurity awareness sessions for groups of 20 to 30 non-technical staff.</li></ul></div></li><li class="grid" data-reveal=""><div class="period"><span>Sep 2020 – Jul 2024</span><p>Noida, India</p></div><div><h3>Amity University</h3><p class="role">B.Tech in Information Technology</p><ul><li>Graduated with a CGPA of 7.26/10. Coursework included cloud security, computer networks and operating systems.</li><li>Represented a cohort of about 80 students throughout the degree and participated in 10+ CTF events.</li></ul></div></li></ol></section><section id="about" class="section" aria-labelledby="about-title"><h2 id="about-title" class="flex items-center"><span aria-hidden="true">//</span>About Me</h2><p class="intro">I work on payment infrastructure at Paytm, from Kubernetes deployments to firmware updates for in-store devices. I started in manufacturing cybersecurity and secure web development. I’m applying for a master’s in computer science to study distributed systems and secure software delivery.</p><h3>Skills &amp; Tech Stack</h3><div class="skills grid md:grid-cols-2"><div data-reveal=""><h4>Languages &amp; systems</h4><ul class="tags flex flex-wrap"><li>Python</li><li>C</li><li>C++</li><li>Java</li><li>Bash</li><li>Linux</li><li>Git</li></ul></div><div data-reveal=""><h4>Cloud &amp; platforms</h4><ul class="tags flex flex-wrap"><li>AWS</li><li>EKS</li><li>ECR</li><li>IAM</li><li>VPC</li><li>S3</li><li>Lambda</li><li>IoT Core</li><li>Route 53</li><li>Systems Manager</li><li>KMS</li><li>CloudWatch</li><li>GuardDuty</li></ul></div><div data-reveal=""><h4>Platform engineering</h4><ul class="tags flex flex-wrap"><li>Jenkins</li><li>ArgoCD</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Terraform</li><li>Ansible</li></ul></div><div data-reveal=""><h4>Observability</h4><ul class="tags flex flex-wrap"><li>Prometheus</li><li>Grafana</li><li>Elasticsearch</li><li>Kibana</li><li>Logstash</li><li>Filebeat</li></ul></div><div data-reveal=""><h4>Caching &amp; streaming</h4><ul class="tags flex flex-wrap"><li>Redis</li><li>Apache Kafka</li></ul></div><div data-reveal=""><h4>Security</h4><ul class="tags flex flex-wrap"><li>TLS</li><li>Vault</li><li>AWS Secrets Manager</li><li>Fortinet NGFW</li><li>VLAN design</li><li>OWASP Top 10</li><li>Burp Suite</li><li>Nmap</li><li>Wireshark</li><li>Nessus</li><li>Trivy</li></ul></div></div><h3>Certifications</h3><ul class="certifications grid md:grid-cols-2 gap-4"><li class="flex gap-3"><svg aria-hidden="true" class="icon icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"></path></svg>CompTIA Security+ (SY0-701)</li><li class="flex gap-3"><svg aria-hidden="true" class="icon icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"></path></svg>AWS Certified Solutions Architect – Associate</li><li class="flex gap-3"><svg aria-hidden="true" class="icon icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"></path></svg>ITIL v4 Foundation</li><li class="flex gap-3"><svg aria-hidden="true" class="icon icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"></path></svg>Fortinet Certified Associate in Cybersecurity</li><li class="flex gap-3"><svg aria-hidden="true" class="icon icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"></path></svg>Google Cybersecurity Professional Certificate</li><li class="flex gap-3"><svg aria-hidden="true" class="icon icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"></path></svg>ISC2 Cryptography (Coursera)</li></ul></section><section class="section contact grid md:grid-cols-2 gap-10" id="contact" aria-labelledby="contact-title"><div><h2 id="contact-title" class="flex items-center"><span aria-hidden="true">//</span>Get in Touch</h2><p>Have a role or project in mind? Let’s talk.</p><button class="copy inline-flex items-center gap-3" type="button" aria-label="Copy email address ashishkrao3@gmail.com">ashishkrao3@gmail.com <svg aria-hidden="true" class="icon icon-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h.5"></path></svg></button><div class="socials flex items-center"><a class="icon-btn" aria-label="LinkedIn profile" href="https://www.linkedin.com/in/ashish-kumar0509" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon icon-linkedin" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9v11M5 4h.01M10 20V9h4v1.8C15 8 21 7.5 21 14v6h-4v-6a1.5 1.5 0 0 0-3 0v6ZM3.2 9h3.6v11H3.2zM7 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"></path></svg></a><a class="icon-btn" aria-label="Email Ashish" href="mailto:ashishkrao3@gmail.com"><svg aria-hidden="true" class="icon icon-mail" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM2.5 6l8.3 6a2 2 0 0 0 2.4 0l8.3-6"></path></svg></a></div><div role="status" class="toast"></div></div><form id="inquiry" class="grid gap-5" action="mailto:ashishkrao3@gmail.com" method="post" enctype="text/plain"><div class="grid sm:grid-cols-2 gap-5"><label>Name<input name="name" required autocomplete="name" maxlength="90" pattern=".*\S.*" title="Enter your name"></label><label>Email<input name="email" type="email" required autocomplete="email" maxlength="254"></label></div><label>Inquiry Type<select name="inquiry" required><option value="" disabled selected>Select an inquiry type</option><option>Job opportunity</option><option>Freelance project</option><option>Collaboration</option><option>Other</option></select></label><label>Message<textarea name="message" required rows="5" maxlength="1200"></textarea></label><div class="flex items-center flex-wrap gap-4"><button type="submit" class="button primary">Create Email <svg aria-hidden="true" class="icon icon-external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></button><small>Opens a draft in your email app.</small></div><p role="status" class="form-feedback"></p></form></section></main><footer class="wrap flex flex-wrap items-center justify-between"><small>© 2026 Ashish Kumar</small><nav aria-label="Footer" class="flex flex-wrap"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav><a class="inline-flex items-center gap-2" href="#top">Back to top <svg aria-hidden="true" class="icon icon-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"></path></svg></a></footer></div><script>(function bindPortfolio(email) {
+    const controller = new AbortController();
+    const { signal } = controller;
+    const root = document.documentElement;
+    const theme = document.querySelector(".theme");
+    const menu = document.querySelector(".hamburger");
+    const nav = document.querySelector("#navigation");
+    const toast = document.querySelector(".toast");
+    const form = document.querySelector("#inquiry");
+    let timer;
+    theme.setAttribute("aria-pressed", String(root.dataset.theme === "light"));
+    theme.addEventListener("click", () => {
+        const light = root.dataset.theme !== "light";
+        root.dataset.theme = light ? "light" : "dark";
+        theme.setAttribute("aria-pressed", String(light));
+        try {
+            localStorage.setItem("theme", root.dataset.theme);
+        }
+        catch { /* Private browsing */ }
+    }, { signal });
+    function showMenu(open) {
+        menu.setAttribute("aria-expanded", String(open));
+        nav.classList.toggle("open", open);
+        if (open)
+            nav.querySelector("a")?.focus();
+    }
+    menu.addEventListener("click", () => showMenu(!nav.classList.contains("open")), { signal });
+    document.addEventListener("click", event => {
+        if (!menu.contains(event.target))
+            showMenu(false);
+    }, { signal });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && nav.classList.contains("open")) {
+            showMenu(false);
+            menu.focus();
+        }
+    }, { signal });
+    document.addEventListener("focusin", event => {
+        if (!event.target.closest("header"))
+            showMenu(false);
+    }, { signal });
+    document.querySelectorAll(".study-link").forEach(trigger => {
+        const dialog = document.getElementById(trigger.getAttribute("aria-controls"));
+        trigger.addEventListener("click", () => {
+            dialog.showModal();
+            dialog.scrollTop = 0;
+        }, { signal });
+        dialog.addEventListener("close", () => trigger.focus({ preventScroll: true }), { signal });
+        dialog.addEventListener("click", event => {
+            if (event.target === dialog)
+                dialog.close();
+        }, { signal });
+    });
+    const copy = document.querySelector(".copy");
+    copy.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(email);
+            toast.textContent = "Email copied";
+        }
+        catch {
+            const selection = window.getSelection();
+            selection?.selectAllChildren(copy);
+            toast.textContent = "Copy the selected email address manually.";
+        }
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => { toast.textContent = ""; }, 3200);
+    }, { signal });
+    const message = form.querySelector("textarea");
+    message.addEventListener("input", () => message.setCustomValidity(""), { signal });
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!message.value.trim()) {
+            message.setCustomValidity("Enter a message.");
+            message.reportValidity();
+            return;
+        }
+        const fields = new FormData(form);
+        const subject = encodeURIComponent(String(fields.get("inquiry")) + " — " + fields.get("name"));
+        const body = encodeURIComponent(message.value.trim() + "\n\n" + fields.get("name") + "\n" + fields.get("email"));
+        form.querySelector(".form-feedback").textContent =
+            "Send the draft from your email app. If it didn’t open, email " + email + " directly.";
+        window.location.href = "mailto:" + email + "?subject=" + subject + "&body=" + body;
+    }, { signal });
+    return () => {
+        controller.abort();
+        window.clearTimeout(timer);
+    };
+})("ashishkrao3@gmail.com")</script></body></html>

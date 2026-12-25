@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 240" fill="none">
+ <defs>
+  <linearGradient id="lid" x2=".8" y2="1">
+   <stop stop-color="#589aff"/><stop offset=".55" stop-color="#165cdc"/><stop offset="1" stop-color="#113781"/>
+  </linearGradient>
+  <linearGradient id="rim"><stop stop-color="#418cff"/><stop offset=".47" stop-color="#13469f"/><stop offset=".5" stop-color="#3f8eff"/><stop offset=".54" stop-color="#0a3587"/><stop offset="1" stop-color="#071c4b"/></linearGradient>
+  <linearGradient id="light"><stop stop-color="#347eff" stop-opacity="0"/><stop offset=".5" stop-color="#78bfff"/><stop offset="1" stop-color="#347eff" stop-opacity="0"/></linearGradient>
+  <filter id="b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+  <path id="face" d="M213 70 289 32Q300 27 311 32L387 70Q399 76 387 82L311 120Q300 125 289 120L213 82Q201 76 213 70Z"/>
+  <g id="slab">
+   <path d="M207 76v13q0 4 6 7l76 38q11 5 22 0l76-38q6-3 6-7V76" fill="url(#rim)" stroke="#4c97ff"/>
+   <use xlink:href="#face" fill="url(#lid)" stroke="#98cbff" stroke-width="1.4"/>
+   <path d="m218 91 14 7m4 2 3 1.5m4 2 3 1.5" stroke="#bbebff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="network" stroke="url(#light)">
+   <path d="M-10 100h114l74 37h55M30 207h72l52-26h107M-10 159h137l55-28m-63-79 79 40h46M84 240l126-63m-29 62 95-47" stroke-width="1.2"/>
+   <path d="M24 121h75l57 29h105m-133 66 58-29h54M119 0l94 47h69" stroke-dasharray="4 5"/>
+   <g fill="#b2daff"><circle cx="178" cy="137" r="3"/><circle cx="154" cy="181" r="3"/><circle cx="104" cy="100" r="2"/><circle cx="198" cy="92" r="2"/></g>
+  </g>
+ </defs>
+ <use xlink:href="#network"/><use xlink:href="#network" transform="translate(600 0) scale(-1 1)"/>
+ <use xlink:href="#face" y="85" stroke="#418eff" opacity=".45" stroke-dasharray="3 4"/>
+ <use xlink:href="#slab" y="68"/>
+ <use xlink:href="#face" y="54" stroke="#5bdaff" stroke-width="6" filter="url(#b)"/>
+ <use xlink:href="#slab" y="34"/>
+ <use xlink:href="#face" y="20" stroke="#5bdaff" stroke-width="6" filter="url(#b)"/>
+ <use xlink:href="#slab"/>
+ <g transform="matrix(.93 .465 -1 0.5 301 74)">
+  <path d="M-25 21a15 15 0 0 1-3-30 22 22 0 0 1 43-4 17 17 0 1 1 4 34Z" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+ </g>
+</svg>

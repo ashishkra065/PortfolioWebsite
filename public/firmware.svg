@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 240" fill="none">
+ <defs>
+  <linearGradient id="wave"><stop stop-color="#15dcd1" stop-opacity="0"/><stop offset=".35" stop-color="#1ad9b8"/><stop offset=".5" stop-color="#dbffff"/><stop offset=".65" stop-color="#1ad9b8"/><stop offset="1" stop-color="#15dcd1" stop-opacity="0"/></linearGradient>
+  <filter id="blur" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+  <path id="audio" stroke="url(#wave)" stroke-width="5" stroke-linecap="round" d="M36 118v4m12-9v14m12-19v24m12-16v8m12-22v36m12-28v20m12-5v-10m12-18v46m12-67v88m12-82v76m12-56v36m12-22v8m12-13v18m12-29v40m12-74v108m12-84v60m12-47v34m12-27v20m12-47v74m12-88v102m12-130v158m12-114v70m12-76v82m12-126v170m12-147v124m12-113v102m12-79v56m12-44v32m12-26v20m12-34v48m12-64v80m12-97v114m12-87v60m12-49v38m12-25v12m12-34v56m12-65v74m12-62v50m12-39v28m12-23v18m12-14v10m12-17v24m12-32v40m12-29v18m12-13v8m12-6v4"/>
+ </defs>
+ <g stroke="#33daca" opacity=".35"><circle cx="300" cy="120" r="98" stroke-dasharray="3 5"/><circle cx="300" cy="120" r="112"/><circle cx="300" cy="120" r="137" stroke-dasharray="1 8"/></g>
+ <use xlink:href="#audio" filter="url(#blur)"/><use xlink:href="#audio"/>
+</svg>
