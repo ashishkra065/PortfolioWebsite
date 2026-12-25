@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Ashish Kumar · Portfolio
 
 Open [preview.html](preview.html) in a browser for an offline snapshot. Keep it beside the `app` and `public` folders. It uses system fonts and CSS motion. Edits to the Next.js app do not update the snapshot.
@@ -30,3 +31,7 @@ npm start
 ## Browser checks
 
 Use the production server for Lighthouse. Test mobile and desktop performance and accessibility, targeting scores above 95 in both categories. Check the menu, wrapping and dialog scrolling at 320, 390, 768 and 1440 CSS pixels. Verify keyboard focus after Escape, both themes, reduced motion, clipboard denial, invalid form fields and draft creation. Cancel the draft to avoid sending an email.
+=======
+# PortfolioWebsite
+Portfolio
+>>>>>>> 22c7e314d1051df57473aa00edf9d220f2a63b91
